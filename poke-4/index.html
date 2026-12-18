@@ -1,21 +1,76 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ポケモン図鑑</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  
-<div id="app">
-  <h1>ポケモン図鑑</h1>
-  <button id="theme-button">ダークモード</button>
 
-  <button id="prev-button" disabled>前へ</button>
-  <button id="next-button">次へ</button>
+  <div id="app">
 
-  <ul id="pokemon-list"></ul>
-</div>
+    <header class="header">
+      <h1>⚡ ポケモン図鑑</h1>
+      <button id="theme-button">🌙 ダークモード</button>
+    </header>
+
+    <p class="subtitle">MY POKEMON COLLECTION</p>
+
+    <div class="search-area">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="名前・図鑑番号で検索..."
+      >
+
+      <button id="favorite-filter">♥ お気に入りのみ</button>
+    </div>
+
+    <div class="page-info" id="page-number">PAGE 1</div>
+
+    <ul id="pokemon-list"></ul>
+
+    <div class="pagination">
+      <button id="prev-button" disabled>◀ 前へ</button>
+      <button id="next-button">次へ ▶</button>
+    </div>
+
+    <footer>POKEMON COLLECTION</footer>
+
+  </div>
+
+  <!-- ポケモン詳細画面 -->
+  <dialog id="detail-dialog">
+    <div class="detail-container">
+
+      <button id="close-detail" class="close-button">✕</button>
+
+      <h2 id="detail-name"></h2>
+      <p id="detail-number"></p>
+
+      <img id="detail-image" src="" alt="">
+
+      <div id="detail-types" class="card-types"></div>
+
+      <button id="shiny-button">✨ 色違いに切り替え</button>
+
+      <h3>ステータス</h3>
+      <div id="detail-stats"></div>
+
+      <div class="detail-info">
+        <p id="detail-height"></p>
+        <p id="detail-weight"></p>
+        <p id="detail-abilities"></p>
+      </div>
+
+      <button id="detail-favorite">♥ お気に入り登録</button>
+
+    </div>
+  </dialog>
+
   <script src="script.js"></script>
+
 </body>
 </html>
