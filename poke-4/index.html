@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ポケモン図鑑</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <div id="app">
@@ -18,31 +19,202 @@
 
     <p class="subtitle">MY POKEMON COLLECTION</p>
 
-    <div class="search-area">
-      <input
-        type="text"
-        id="search-input"
-        placeholder="名前・図鑑番号で検索..."
-      >
+    <!-- 機能メニュー -->
+    <nav class="feature-nav">
+      <button class="feature-nav-button active" data-section="pokedex">
+        📖 ポケモン図鑑
+      </button>
+      <button class="feature-nav-button" data-section="quiz">
+        🌑 シルエットクイズ
+      </button>
+      <button class="feature-nav-button" data-section="gacha">
+        🎰 ポケモンガチャ
+      </button>
+    </nav>
 
-      <button id="favorite-filter">♥ お気に入りのみ</button>
-    </div>
+    <!-- =========================
+         ポケモン図鑑
+    ========================== -->
+    <section id="pokedex-section" class="main-section">
 
-    <div class="page-info" id="page-number">PAGE 1</div>
+      <!-- 今日のポケモン -->
+      <section class="daily-section">
+        <div class="daily-heading">
+          <span class="daily-label">POKEMON OF THE DAY</span>
+          <h2>今日のポケモン</h2>
+          <p>今日出会えるポケモンは誰だろう？</p>
+        </div>
 
-    <ul id="pokemon-list"></ul>
+        <div id="daily-pokemon" class="daily-pokemon">
+          <div class="daily-placeholder">
+            <span class="daily-question">?</span>
+            <p>ボタンを押して今日のポケモンを見つけよう！</p>
+          </div>
+        </div>
 
-    <div class="pagination">
-      <button id="prev-button" disabled>◀ 前へ</button>
-      <button id="next-button">次へ ▶</button>
-    </div>
+        <button id="daily-pokemon-button" class="daily-button">
+          ✨ 今日のポケモンを見る
+        </button>
+      </section>
+
+      <!-- 検索 -->
+
+<!-- 検索 -->
+<div class="search-area">
+  <input type="text" id="search-input" placeholder="名前・図鑑番号で検索...">
+
+  <button id="favorite-filter">♥ お気に入りのみ</button>
+</div>
+
+<!-- タイプフィルター -->
+<div class="type-filter-area">
+
+  <div class="type-filter-heading">
+    <h3>タイプで絞り込む</h3>
+    <button id="clear-type-filter">リセット</button>
+  </div>
+
+  <div id="type-filter-list" class="type-filter-list">
+
+    <button class="type-filter-button" data-type="normal">ノーマル</button>
+    <button class="type-filter-button" data-type="fire">ほのお</button>
+    <button class="type-filter-button" data-type="water">みず</button>
+    <button class="type-filter-button" data-type="electric">でんき</button>
+    <button class="type-filter-button" data-type="grass">くさ</button>
+    <button class="type-filter-button" data-type="ice">こおり</button>
+    <button class="type-filter-button" data-type="fighting">かくとう</button>
+    <button class="type-filter-button" data-type="poison">どく</button>
+    <button class="type-filter-button" data-type="ground">じめん</button>
+    <button class="type-filter-button" data-type="flying">ひこう</button>
+    <button class="type-filter-button" data-type="psychic">エスパー</button>
+    <button class="type-filter-button" data-type="bug">むし</button>
+    <button class="type-filter-button" data-type="rock">いわ</button>
+    <button class="type-filter-button" data-type="ghost">ゴースト</button>
+    <button class="type-filter-button" data-type="dragon">ドラゴン</button>
+    <button class="type-filter-button" data-type="dark">あく</button>
+    <button class="type-filter-button" data-type="steel">はがね</button>
+    <button class="type-filter-button" data-type="fairy">フェアリー</button>
+
+  </div>
+
+</div>
+
+
+      <div class="page-navigation">
+
+        <button id="prev-button" disabled>
+          ◀ 前へ
+        </button>
+
+        <div class="page-info" id="page-number">
+          PAGE 1
+        </div>
+
+        <button id="next-button">
+          次へ ▶
+        </button>
+
+      </div>
+
+      <ul id="pokemon-list"></ul>
+
+    </section>
+
+    <!-- =========================
+         シルエットクイズ
+    ========================== -->
+    <section id="quiz-section" class="main-section feature-section" hidden>
+
+      <div class="feature-heading">
+        <span class="feature-label">POKEMON QUIZ</span>
+        <h2>🌑 シルエットクイズ</h2>
+        <p>このシルエットは誰だろう？</p>
+      </div>
+
+      <div class="quiz-score-area">
+        <div class="quiz-score">
+          <span>正解数</span>
+          <strong id="quiz-score">0</strong>
+        </div>
+
+        <div class="quiz-score">
+          <span>連続正解</span>
+          <strong id="quiz-streak">0</strong>
+        </div>
+      </div>
+
+      <div id="quiz-content" class="quiz-content">
+
+        <div class="quiz-silhouette-area">
+          <img id="quiz-image" src="" alt="ポケモンのシルエット">
+        </div>
+
+        <p id="quiz-question">このポケモンの名前は？</p>
+
+        <div id="quiz-choices" class="quiz-choices"></div>
+
+        <p id="quiz-result" class="quiz-result"></p>
+
+        <button id="quiz-next-button" class="feature-main-button">
+          次の問題へ
+        </button>
+
+      </div>
+
+      <button id="quiz-start-button" class="feature-main-button">
+        クイズを始める
+      </button>
+
+    </section>
+
+    <!-- =========================
+         ポケモンガチャ
+    ========================== -->
+    <section id="gacha-section" class="main-section feature-section" hidden>
+
+      <div class="feature-heading">
+        <span class="feature-label">POKEMON GACHA</span>
+        <h2>🎰 ポケモンガチャ</h2>
+        <p>何が出るかはお楽しみ！</p>
+      </div>
+
+      <div class="gacha-machine">
+        <div class="gacha-display">
+          <div id="gacha-placeholder">
+            <span>?</span>
+            <p>ガチャを回してポケモンをゲット！</p>
+          </div>
+
+          <div id="gacha-result" hidden>
+            <p id="gacha-rarity" class="gacha-rarity"></p>
+            <img id="gacha-image" src="" alt="">
+            <h3 id="gacha-name"></h3>
+            <p id="gacha-number"></p>
+          </div>
+        </div>
+
+        <button id="gacha-button" class="gacha-button">
+          ✨ ガチャを回す
+        </button>
+      </div>
+
+      <div class="gacha-collection-area">
+        <h3>獲得したポケモン</h3>
+        <p id="gacha-collection-count">0匹獲得</p>
+        <div id="gacha-collection" class="gacha-collection"></div>
+      </div>
+
+    </section>
 
     <footer>POKEMON COLLECTION</footer>
 
   </div>
 
-  <!-- ポケモン詳細画面 -->
+  <!-- =========================
+       ポケモン詳細画面
+  ========================== -->
   <dialog id="detail-dialog">
+
     <div class="detail-container">
 
       <button id="close-detail" class="close-button">✕</button>
@@ -65,12 +237,25 @@
         <p id="detail-abilities"></p>
       </div>
 
+      <!-- 進化系統 -->
+      <div class="evolution-section">
+        <h3>進化系統</h3>
+        <p class="evolution-description">
+          このポケモンの進化前・進化後
+        </p>
+        <div id="evolution-chain" class="evolution-chain">
+          <p>進化系統を読み込み中...</p>
+        </div>
+      </div>
+
       <button id="detail-favorite">♥ お気に入り登録</button>
 
     </div>
+
   </dialog>
 
   <script src="script.js"></script>
 
 </body>
+
 </html>

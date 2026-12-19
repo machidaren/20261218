@@ -66,12 +66,217 @@ button:hover:not(:disabled) {
   transform: scale(1.04);
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 #theme-button,
 #favorite-filter {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
 }
+
+/* =========================
+   機能メニュー
+========================= */
+
+.feature-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 25px 0 35px;
+}
+
+.feature-nav-button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 12px 22px;
+  font-weight: bold;
+}
+
+.feature-nav-button.active {
+  background: var(--button);
+  color: white;
+  border-color: var(--button);
+}
+
+.main-section[hidden],
+#gacha-result[hidden] {
+  display: none;
+}
+
+/* =========================
+   今日のポケモン
+========================= */
+
+.daily-section {
+  position: relative;
+  margin: 35px 0;
+  padding: 30px 20px;
+  border-radius: 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.daily-section::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  top: -130px;
+  right: -80px;
+  border-radius: 50%;
+  background: rgba(255, 193, 7, 0.12);
+  pointer-events: none;
+}
+
+.daily-heading {
+  position: relative;
+  z-index: 1;
+}
+
+.daily-label {
+  display: inline-block;
+  color: #c28c35;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.daily-heading h2 {
+  margin: 10px 0;
+  font-size: 25px;
+}
+
+.daily-heading p {
+  margin: 0;
+  color: var(--subtext);
+  font-size: 13px;
+}
+
+.daily-pokemon {
+  position: relative;
+  z-index: 1;
+  min-height: 190px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.daily-placeholder {
+  color: var(--subtext);
+}
+
+.daily-question {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px dashed var(--border);
+  color: var(--subtext);
+  font-size: 65px;
+  font-weight: bold;
+}
+
+.daily-placeholder p {
+  font-size: 13px;
+}
+
+.daily-card {
+  width: 220px;
+  padding: 10px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #f9df87,
+    #c28c35,
+    #fff0b5,
+    #b77c26
+  );
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  animation: dailyAppear 0.5s ease;
+  transition: 0.25s;
+}
+
+.daily-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.daily-card-inner {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--card-bg);
+}
+
+.daily-card-number {
+  color: var(--subtext);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.daily-card-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #e8edfa;
+}
+
+.daily-card-name {
+  margin: 5px 0 12px;
+  color: var(--text);
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.daily-button {
+  position: relative;
+  z-index: 1;
+  padding: 13px 28px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #e9bd4f, #c28c35);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(194, 140, 53, 0.25);
+}
+
+.daily-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.daily-button:disabled {
+  cursor: wait;
+}
+
+@keyframes dailyAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   検索エリア
+========================= */
 
 .search-area {
   display: flex;
@@ -97,6 +302,10 @@ button:hover:not(:disabled) {
   margin-bottom: 20px;
   font-weight: bold;
 }
+
+/* =========================
+   ポケモン一覧
+========================= */
 
 #pokemon-list {
   display: grid;
@@ -207,35 +416,52 @@ button:hover:not(:disabled) {
   padding: 3px;
 }
 
-.pagination {
+/* =========================
+   ページネーション
+========================= */
+
+.page-navigation {
   display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin: 40px 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 30px 0;
 }
 
-.pagination button {
+.page-info {
+  flex: 1;
+  text-align: center;
+  color: var(--subtext);
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.page-navigation button {
+  min-width: 110px;
   background: var(--button);
   color: white;
 }
 
-.pagination button:disabled {
+.page-navigation button:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
-footer {
-  text-align: center;
-  color: var(--subtext);
-  letter-spacing: 3px;
-  padding: 20px;
-  font-size: 12px;
+@media (max-width: 550px) {
+  .page-navigation button {
+    min-width: 85px;
+    padding: 10px;
+    font-size: 12px;
+  }
 }
 
-/* 詳細画面 */
+/* =========================
+   詳細画面
+========================= */
 
 #detail-dialog {
-  width: min(450px, 92%);
+  width: min(500px, 92%);
   max-height: 90vh;
   overflow-y: auto;
   padding: 0;
@@ -310,15 +536,444 @@ footer {
   color: var(--subtext);
 }
 
-/* ダークモード */
+/* =========================
+   進化系統
+========================= */
 
-body.dark .card-image {
+.evolution-section {
+  margin-top: 25px;
+  padding: 18px 12px;
+  border-radius: 15px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.evolution-section h3 {
+  margin: 0 0 8px;
+}
+
+.evolution-description {
+  color: var(--subtext);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.evolution-chain {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.evolution-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 105px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.evolution-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--button);
+}
+
+.evolution-item.current {
+  border: 2px solid #d9b75d;
+}
+
+.evolution-item img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+.evolution-item span {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.evolution-arrow {
+  color: var(--subtext);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.evolution-empty {
+  color: var(--subtext);
+  font-size: 13px;
+}
+
+/* =========================
+   機能ページ共通
+========================= */
+
+.feature-section {
+  min-height: 500px;
+  padding: 30px 20px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 35px;
+}
+
+.feature-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.feature-label {
+  color: #c28c35;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.feature-heading h2 {
+  font-size: 27px;
+  margin: 10px 0;
+}
+
+.feature-heading p {
+  color: var(--subtext);
+  font-size: 13px;
+}
+
+.feature-main-button {
+  display: block;
+  margin: 25px auto;
+  padding: 14px 30px;
+  background: var(--button);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* =========================
+   シルエットクイズ
+========================= */
+
+.quiz-score-area {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.quiz-score {
+  width: 140px;
+  padding: 15px;
+  text-align: center;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.quiz-score span {
+  display: block;
+  font-size: 12px;
+  color: var(--subtext);
+  margin-bottom: 5px;
+}
+
+.quiz-score strong {
+  font-size: 28px;
+  color: var(--button);
+}
+
+.quiz-content {
+  text-align: center;
+}
+
+.quiz-silhouette-area {
+  width: 230px;
+  height: 230px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+#quiz-image {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+#quiz-question {
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.quiz-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 500px;
+  margin: 25px auto;
+}
+
+.quiz-choice {
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.quiz-choice.correct {
+  background: #d8f4e1;
+  color: #167a3c;
+  border: 2px solid #39a765;
+}
+
+.quiz-choice.incorrect {
+  background: #ffe0e0;
+  color: #b52b35;
+  border: 2px solid #d94b55;
+}
+
+.quiz-choice:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.quiz-result {
+  min-height: 25px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.quiz-result.correct {
+  color: #35a66a;
+}
+
+.quiz-result.incorrect {
+  color: #e0525c;
+}
+
+#quiz-next-button {
+  display: none;
+}
+
+#quiz-start-button {
+  margin-top: 30px;
+}
+
+/* =========================
+   ポケモンガチャ
+========================= */
+
+.gacha-machine {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 25px;
+  border-radius: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.gacha-display {
+  min-height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#gacha-placeholder {
+  color: var(--subtext);
+}
+
+#gacha-placeholder span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px dashed var(--border);
+  font-size: 65px;
+  font-weight: bold;
+}
+
+#gacha-placeholder p {
+  font-size: 13px;
+}
+
+#gacha-result {
+  width: 100%;
+  animation: gachaAppear 0.6s ease;
+}
+
+#gacha-image {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  background: var(--surface);
+  border-radius: 50%;
+}
+
+#gacha-name {
+  font-size: 23px;
+  margin: 10px 0 5px;
+}
+
+#gacha-number {
+  color: var(--subtext);
+  font-size: 13px;
+}
+
+.gacha-rarity {
+  font-weight: bold;
+  font-size: 18px;
+  letter-spacing: 3px;
+  margin: 0 0 12px;
+}
+
+.rarity-common {
+  color: #9299a6;
+}
+
+.rarity-rare {
+  color: #438bd5;
+}
+
+.rarity-super-rare {
+  color: #a15ed5;
+}
+
+.rarity-legendary {
+  color: #d59a25;
+  text-shadow: 0 0 10px rgba(213, 154, 37, 0.35);
+}
+
+.gacha-button {
+  width: 85%;
+  max-width: 280px;
+  padding: 16px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #e9bd4f, #c28c35);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(194, 140, 53, 0.3);
+}
+
+.gacha-button:disabled {
+  cursor: wait;
+}
+
+@keyframes gachaAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-10deg);
+  }
+
+  70% {
+    transform: scale(1.08) rotate(3deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.gacha-collection-area {
+  margin-top: 45px;
+}
+
+.gacha-collection-area h3 {
+  text-align: center;
+}
+
+#gacha-collection-count {
+  text-align: center;
+  color: var(--subtext);
+  font-size: 13px;
+}
+
+.gacha-collection {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.gacha-collection-item {
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  text-align: center;
+  cursor: pointer;
+}
+
+.gacha-collection-item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.gacha-collection-item p {
+  margin: 5px 0;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.gacha-collection-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--subtext);
+  font-size: 13px;
+  padding: 25px;
+}
+
+/* =========================
+   ダークモード
+========================= */
+
+body.dark .card-image,
+body.dark .daily-card-image {
   background: #38445d;
 }
+
+body.dark .quiz-choice.correct {
+  background: #174b35;
+  color: #b8f3cf;
+}
+
+body.dark .quiz-choice.incorrect {
+  background: #54282d;
+  color: #ffc3c7;
+}
+
+/* =========================
+   レスポンシブ
+========================= */
 
 @media (max-width: 850px) {
   #pokemon-list {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gacha-collection {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -336,6 +991,15 @@ body.dark .card-image {
     font-size: 20px;
   }
 
+  .header {
+    gap: 10px;
+  }
+
+  #theme-button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
   .search-area {
     flex-wrap: wrap;
   }
@@ -346,5 +1010,157 @@ body.dark .card-image {
 
   #favorite-filter {
     width: 100%;
+  }
+
+  .daily-section {
+    padding: 25px 12px;
+  }
+
+  .daily-heading h2 {
+    font-size: 22px;
+  }
+
+  .daily-card {
+    width: 190px;
+  }
+
+  .daily-button {
+    width: 90%;
+  }
+
+  .feature-nav {
+    gap: 7px;
+  }
+
+  .feature-nav-button {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .feature-section {
+    padding: 25px 12px;
+  }
+
+  .feature-heading h2 {
+    font-size: 23px;
+  }
+
+  .quiz-silhouette-area {
+    width: 200px;
+    height: 200px;
+  }
+
+  .quiz-choices {
+    gap: 8px;
+  }
+
+  .quiz-choice {
+    padding: 13px 5px;
+    font-size: 13px;
+  }
+
+  .gacha-machine {
+    padding: 15px;
+  }
+
+  .gacha-collection {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .evolution-item {
+    width: 85px;
+  }
+
+  .evolution-item img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+
+
+/* =========================
+   タイプフィルター
+========================= */
+
+.type-filter-area {
+  margin: 25px 0 30px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.type-filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.type-filter-heading h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text);
+}
+
+#clear-type-filter {
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--subtext);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#clear-type-filter:hover {
+  background: var(--button);
+  color: white;
+}
+
+.type-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.type-filter-button {
+  padding: 9px 15px;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.type-filter-button:hover {
+  transform: translateY(-2px);
+  border-color: var(--button);
+}
+
+.type-filter-button.active {
+  background: var(--button);
+  color: white;
+  border-color: var(--button);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* スマートフォン */
+@media (max-width: 550px) {
+  .type-filter-area {
+    padding: 15px;
+  }
+
+  .type-filter-list {
+    gap: 7px;
+  }
+
+  .type-filter-button {
+    padding: 8px 12px;
+    font-size: 12px;
   }
 }
